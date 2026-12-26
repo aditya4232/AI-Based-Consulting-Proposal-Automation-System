@@ -296,8 +296,10 @@ def _cleanup_stale_uploads() -> None:
 
 def _extract_pdf(content: bytes) -> str:
     """Extract text from a PDF file."""
-    import PyPDF2, io
-    reader = PyPDF2.PdfReader(io.BytesIO(content))
+    import io
+
+    import pypdf
+    reader = pypdf.PdfReader(io.BytesIO(content))
     pages = []
     for page in reader.pages:
         t = page.extract_text()
